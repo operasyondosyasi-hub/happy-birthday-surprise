@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+if(!data)return
+
+startCountdown(data)
+
+}
+
+function startCountdown(data){
+
+let div=document.getElementById("result")
+
+div.innerHTML="<div id='count'>3</div>"
+
+let count=3
+
+let timer=setInterval(()=>{
+
+count--
+
+if(count==0){
+
+clearInterval(timer)
+showBirthday(data)
+
+}
+
+else{
+
+document.getElementById("count").innerText=count
+
+}
+
+},1000)
+
+}
+
+function showBirthday(data){
+
+let videoId=data.music.split("v=")[1]
+
+let html=`
+
+<h1>🎉 Doğum Günün Kutlu Olsun ${data.name}</h1>
+
+<img class="anim" src="https://media.giphy.com/media/26tOZ42Mg6pbTUPHW/giphy.gif">
+
+<p style="font-size:22px">${data.message}</p>
+
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+allow="autoplay"></iframe>
+
+`
+
+let div=document.getElementById("result")
+
+div.innerHTML=html
+
+}
+
+loadGift()
+
+</script>
+
+</body>
+</html>
